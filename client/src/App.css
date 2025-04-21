@@ -32,3 +32,12 @@ nav a:hover {
   gap: 1.5rem;
   padding: 2rem;
 }
+.stats-banner {
+  padding: 1rem 2rem;
+  display: flex;
+  gap: 2rem;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  font-weight: 500;
+}

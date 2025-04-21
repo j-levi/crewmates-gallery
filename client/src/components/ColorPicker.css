@@ -1,29 +1,23 @@
 .color-picker {
     display: flex;
     gap: 0.5rem;
-    margin: 1rem 0;
+    margin-bottom: 1rem;
   }
-  
   .color-picker button {
     width: 28px;
     height: 28px;
     border: 2px solid transparent;
     border-radius: 50%;
-    outline: none;
     transition: border-color 0.2s;
   }
-  
   .color-picker button.selected {
     border-color: #333;
   }
-  
-  /* map your named colors to nice hex */
-  .color-picker button.red    { background: #e63946; }
-  .color-picker button.green  { background: #2a9d8f; }
-  .color-picker button.blue   { background: #457b9d; }
-  .color-picker button.yellow { background: #f4d35e; }
-  .color-picker button.purple { background: #9d4edd; }
-  
+  .color-picker .red    { background: #e63946; }
+  .color-picker .green  { background: #2a9d8f; }
+  .color-picker .blue   { background: #457b9d; }
+  .color-picker .yellow { background: #f4d35e; }
+  .color-picker .purple { background: #9d4edd; }
   .color-picker button:hover {
     filter: brightness(0.9);
   }

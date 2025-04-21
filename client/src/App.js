@@ -10,7 +10,7 @@ export default function App() {
     <>
       <nav>
         <Link to="/">My Crew</Link>
-        <Link to="/create">+ New</Link>
+        <Link to="/create">+ New Crewmate</Link>
       </nav>
       <Routes>
         <Route path="/" element={<ReadCrewmates/>}/>

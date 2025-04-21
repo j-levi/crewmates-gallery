@@ -1,17 +1,24 @@
 import './ColorPicker.css';
 
-export default function ColorPicker({ value, onChange }) {
-    const colors = ['red','green','blue','yellow','purple'];
-    return (
-      <div className="color-picker">
-        {colors.map(c => (
-          <button
-            key={c}
-            className={c === value ? 'selected' : ''}
-            onClick={()=>onChange(c)}
-          >{c}</button>
-        ))}
-      </div>
-    );
-  }
-  
+// mapping category → allowed colors
+const COLORS_BY_CAT = {
+  Warrior: ['red','blue'],
+  Mage:    ['purple','blue'],
+  Healer:  ['green','yellow']
+};
+
+export default function ColorPicker({ category, value, onChange }) {
+  const options = COLORS_BY_CAT[category] || [];
+  return (
+    <div className="color-picker">
+      {options.map(c => (
+        <button
+          type="button"
+          key={c}
+          className={`${c} ${c === value ? 'selected' : ''}`}
+          onClick={() => onChange(c)}
+        />
+      ))}
+    </div>
+  );
+}

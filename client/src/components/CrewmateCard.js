@@ -1,10 +1,10 @@
 import { Link, useNavigate } from 'react-router-dom';
 import { supabase } from '../client';
+import './CrewmateCard.css';
 
 export default function CrewmateCard({ cm, onDelete }) {
   const nav = useNavigate();
-
-  const deleteOne = async () => {
+  const remove = async () => {
     await supabase.from('crewmates').delete().eq('id', cm.id);
     onDelete(cm.id);
   };
@@ -12,12 +12,15 @@ export default function CrewmateCard({ cm, onDelete }) {
   return (
     <div className="card">
       <h3>{cm.name}</h3>
-      <p>Age: {cm.age}</p>
-      <p>Color: {cm.color}</p>
+      <p><strong>Age:</strong> {cm.age}</p>
+      <p><strong>Color:</strong> 
+        <span className={`swatch ${cm.color}`}></span> {cm.color}
+      </p>
+      <p><strong>Class:</strong> {cm.category}</p>
       <div className="actions">
         <Link to={`/crewmates/${cm.id}`}>View</Link>
         <button onClick={()=>nav(`/crewmates/${cm.id}/edit`)}>Edit</button>
-        <button onClick={deleteOne}>Delete</button>
+        <button className="delete" onClick={remove}>Delete</button>
       </div>
     </div>
   );
