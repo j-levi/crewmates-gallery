@@ -1,3 +1,5 @@
+import './ColorPicker.css';
+
 export default function ColorPicker({ value, onChange }) {
     const colors = ['red','green','blue','yellow','purple'];
     return (
